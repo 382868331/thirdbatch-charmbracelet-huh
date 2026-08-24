@@ -14,4 +14,7 @@ func TestTaskDiagnosisHuh008SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if f.title != \"\" {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if f.title == \"\" {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
