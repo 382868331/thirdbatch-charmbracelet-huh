@@ -716,7 +716,7 @@ func (s *Select[T]) View() string {
 	s.viewport.SetContent(vpc)
 
 	var parts []string
-	if s.title.val != "" && s.title.fn != nil {
+	if s.title.val != "" || s.title.fn != nil {
 		parts = append(parts, s.titleView())
 	}
 	if s.description.val != "" || s.description.fn != nil {
