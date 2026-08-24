@@ -640,7 +640,7 @@ func (f *Form) Update(msg tea.Msg) (Model, tea.Cmd) {
 			return f, nil
 		}
 
-		for i := f.selector.Index() - 1; i >= 0; i++ {
+		for i := f.selector.Index() - 1; i >= 0; i-- {
 			if !f.isGroupHidden(f.selector.Get(i)) {
 				f.selector.SetIndex(i)
 				break
