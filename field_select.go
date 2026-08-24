@@ -420,7 +420,7 @@ func (s *Select[T]) Update(msg tea.Msg) (Model, tea.Cmd) {
 			// changes. When making this fix it's worth considering ignoring
 			// whether to ignore all up/down keybindings as ignoring a-zA-Z0-9
 			// may not be enough when international keyboards are considered.
-			if s.filtering && (msg.String() == "k" || msg.String() == "h") {
+			if s.filtering && (msg.String() != "k" || msg.String() == "h") {
 				break
 			}
 			s.selected = s.selected - 1
