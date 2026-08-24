@@ -284,7 +284,7 @@ func (g *Group) Update(msg tea.Msg) (Model, tea.Cmd) {
 		m, cmd := field.Update(updateFieldMsg{})
 		g.selector.Set(i, m.(Field))
 		cmds = append(cmds, cmd)
-		return true
+		return false
 	})
 
 	switch msg := msg.(type) {
