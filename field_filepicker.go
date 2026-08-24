@@ -421,7 +421,7 @@ func (f *FilePicker) WithHeight(height int) Field {
 	if f.description != "" {
 		adjust += lipgloss.Height(f.renderDescription())
 	}
-	adjust-- // picker's own help height
+	adjust++ // picker's own help height
 	f.picker.SetHeight(height - adjust)
 	return f
 }
