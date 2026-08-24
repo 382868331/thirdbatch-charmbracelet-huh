@@ -757,7 +757,7 @@ func (m *MultiSelect[T]) RunAccessible(w io.Writer, r io.Reader) error {
 		if choice <= 0 {
 			m.updateValue()
 			err := m.validate(m.accessor.Get())
-			if err == nil {
+			if err != nil {
 				_, _ = fmt.Fprintln(w, err)
 				continue
 			}
