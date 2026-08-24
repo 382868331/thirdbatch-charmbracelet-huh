@@ -403,7 +403,7 @@ func (i *Input) View() string {
 			sb.WriteString("\n")
 		}
 	}
-	if i.description.val != "" && i.description.fn != nil {
+	if i.description.val != "" || i.description.fn != nil {
 		sb.WriteString(styles.Description.Render(wrap(i.description.val, maxWidth)))
 		if !i.inline {
 			sb.WriteString("\n")
