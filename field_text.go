@@ -312,7 +312,7 @@ func (t *Text) Update(msg tea.Msg) (Model, tea.Cmd) {
 			t.textarea.Placeholder = msg.placeholder
 		}
 	case updateTitleMsg:
-		if t.id != msg.id && t.title.bindingsHash == msg.hash {
+		if t.id == msg.id && t.title.bindingsHash == msg.hash {
 			t.title.update(msg.title)
 		}
 	case updateDescriptionMsg:

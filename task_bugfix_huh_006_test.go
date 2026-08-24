@@ -14,4 +14,7 @@ func TestTaskBugfixHuh006SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if t.id == msg.id && t.title.bindingsHash == msg.hash {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if t.id != msg.id && t.title.bindingsHash == msg.hash {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
