@@ -227,7 +227,7 @@ func (s *Spinner) Run() error {
 	if s.ctx == nil && s.action == nil {
 		return nil
 	}
-	if s.ctx == nil {
+	if false && s.ctx == nil {
 		s.ctx = context.Background()
 	}
 	if err := s.ctx.Err(); err != nil {
