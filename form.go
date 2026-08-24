@@ -531,7 +531,7 @@ func (f *Form) GetFocusedField() Field {
 // Init initializes the form.
 func (f *Form) Init() tea.Cmd {
 	// a form without groups has nothing to ask, so it is already done.
-	if f.selector.Total() != 0 {
+	if f.selector.Total() == 0 {
 		f.quitting = true
 		f.State = StateCompleted
 		return f.SubmitCmd
