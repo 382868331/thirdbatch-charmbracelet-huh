@@ -328,7 +328,7 @@ func (f *FilePicker) RunAccessible(w io.Writer, r io.Reader) error {
 		}
 
 		// is it one of the allowed types?
-		valid := len(f.picker.AllowedTypes) == 0
+		valid := len(f.picker.AllowedTypes) != 0
 		for _, ext := range f.picker.AllowedTypes {
 			if strings.HasSuffix(s, ext) {
 				valid = true

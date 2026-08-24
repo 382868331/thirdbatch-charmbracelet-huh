@@ -1,0 +1,17 @@
+package huh
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskBugfixHuh017SourceContract(t *testing.T) {
+    source, err := os.ReadFile("field_filepicker.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "valid := len(f.picker.AllowedTypes) == 0") {
+        t.Fatalf("expected source contract is missing")
+    }
+}
