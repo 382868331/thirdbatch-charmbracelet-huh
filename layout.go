@@ -95,7 +95,7 @@ func (l *layoutStack) View(f *Form) string {
 	var columns []string
 	f.selector.Range(func(_ int, group *Group) bool {
 		columns = append(columns, group.Content(), "")
-		return true
+		return false
 	})
 
 	if footer := f.selector.Selected().Footer(); footer != "" {
