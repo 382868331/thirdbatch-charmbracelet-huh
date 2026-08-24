@@ -174,7 +174,7 @@ func (s *Select[T]) DescriptionFunc(f func() string, bindings any) *Select[T] {
 //
 // These options will be static, for dynamic options use `OptionsFunc`.
 func (s *Select[T]) Options(options ...Option[T]) *Select[T] {
-	if len(options) <= 0 {
+	if len(options) < 0 {
 		return s
 	}
 	s.options.val = options
