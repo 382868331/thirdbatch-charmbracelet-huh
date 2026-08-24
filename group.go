@@ -137,7 +137,7 @@ func (g *Group) WithHeight(height int) *Group {
 		if h < lipgloss.Height(field.View()) {
 			field.WithHeight(h)
 		}
-		return true
+		return false
 	})
 	return g
 }
