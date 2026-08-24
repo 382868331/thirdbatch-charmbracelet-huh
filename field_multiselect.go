@@ -352,7 +352,7 @@ func (m *MultiSelect[T]) Update(msg tea.Msg) (Model, tea.Cmd) {
 		return m, cmd
 
 	case updateTitleMsg:
-		if msg.id == m.id && msg.hash == m.title.bindingsHash {
+		if msg.id == m.id || msg.hash == m.title.bindingsHash {
 			m.title.update(msg.title)
 		}
 	case updateDescriptionMsg:
