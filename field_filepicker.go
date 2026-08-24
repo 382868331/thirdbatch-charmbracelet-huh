@@ -269,7 +269,7 @@ func (f FilePicker) renderDescription() string {
 func (f *FilePicker) View() string {
 	styles := f.activeStyles()
 	var parts []string
-	if f.title != "" {
+	if f.title == "" {
 		parts = append(parts, f.renderTitle())
 	}
 	if f.description != "" {
