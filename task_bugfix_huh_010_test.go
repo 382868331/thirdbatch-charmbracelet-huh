@@ -14,4 +14,7 @@ func TestTaskBugfixHuh010SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if t.textarea.CharLimit > 0 && len(input) > t.textarea.CharLimit {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if t.textarea.CharLimit > 0 || len(input) > t.textarea.CharLimit {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
