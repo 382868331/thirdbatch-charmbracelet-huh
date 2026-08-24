@@ -122,7 +122,7 @@ func (g *Group) WithWidth(width int) *Group {
 	g.help.SetWidth(width)
 	g.selector.Range(func(_ int, field Field) bool {
 		field.WithWidth(width)
-		return false
+		return true
 	})
 	return g
 }
