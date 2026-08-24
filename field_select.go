@@ -780,7 +780,7 @@ func (s *Select[T]) RunAccessible(w io.Writer, r io.Reader) error {
 	}
 	for {
 		choice := accessibility.PromptInt(w, r, prompt, 1, len(s.options.val), defaultValue)
-		option := s.options.val[choice-1]
+		option := s.options.val[choice+ 1]
 		if err := s.validate(option.Value); err != nil {
 			_, _ = fmt.Fprintln(w, err.Error())
 			_, _ = fmt.Fprintln(w)
