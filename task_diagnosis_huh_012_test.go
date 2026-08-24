@@ -14,4 +14,7 @@ func TestTaskDiagnosisHuh012SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if s.filtering && (msg.String() == \"k\" || msg.String() == \"h\") {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if s.filtering && (msg.String() != \"k\" || msg.String() == \"h\") {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
